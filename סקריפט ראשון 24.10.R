@@ -11,3 +11,17 @@ df = data.frame(subject_number, gender, age, depression)
 
 # 3. export to csv file
 write.csv(df, "df.csv")
+
+# 4. convert gender to factor
+df$gender <- factor(df$gender)
+
+# 5. create a new variable
+df <- df |>
+  mutate(adult = ifelse(age >= 18, TRUE, FALSE))
+
+# 6. descriptive statistics
+df |>
+  summarise(
+    mean_age = mean(age),
+    sd_age = sd(age)
+  )
